@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Iceberg Digital — Employee Update Form</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.10.0/dist/tabler-icons.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: linear-gradient(180deg, #ffffff 0%, #f7f7f8 52%, #f1f1f3 100%);
+    color: #151515;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  .header {
+    background: #050505;
+    border-bottom: 3px solid #e5137e;
+    padding: 26px 36px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+  .brand {
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    line-height: 1;
+  }
+  .brand-logo {
+    width: 142px;
+    height: auto;
+    display: block;
+    object-fit: contain;
+  }
+  .brand-copy {
+    border-left: 1px solid rgba(255,255,255,0.2);
+    padding-left: 16px;
+  }
+  .brand strong {
+    display: block;
+    font-size: 18px;
+    letter-spacing: -0.6px;
+  }
+  .brand span {
+    display: block;
+    color: #e5137e;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    margin-top: 7px;
+    text-transform: uppercase;
+  }
+  .secure-pill {
+    color: #f8f8f8;
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 999px;
+    padding: 9px 14px;
+    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    white-space: nowrap;
+  }
+  .secure-pill i { color: #e5137e; }
+  .content {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 40px 24px 64px;
+  }
+  .intro {
+    margin-bottom: 22px;
+  }
+  .intro h1 {
+    font-size: 34px;
+    line-height: 1.12;
+    letter-spacing: -0.5px;
+    color: #101010;
+    margin-bottom: 12px;
+  }
+  .intro p {
+    max-width: 720px;
+    color: #575757;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+  .notice {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    background: rgba(229,19,126,0.055);
+    border: 1px solid rgba(229,19,126,0.18);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 18px;
+  }
+  .notice i {
+    color: #e5137e;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .notice p {
+    color: #454545;
+    font-size: 14px;
+    line-height: 1.65;
+  }
+  .login-screen {
+    max-width: 620px;
+    margin: 0 auto 22px;
+  }
+  .login-card {
+    background: #fff;
+    border: 1px solid #e7e7e7;
+    border-radius: 18px;
+    padding: 30px;
+    box-shadow: 0 18px 42px rgba(0,0,0,0.07);
+  }
+  .login-badge {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: #050505;
+    color: #e5137e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    margin-bottom: 18px;
+  }
+  .login-card h2 {
+    color: #111;
+    font-size: 28px;
+    letter-spacing: -0.45px;
+    margin-bottom: 8px;
+  }
+  .login-card > p {
+    color: #5f5f5f;
+    font-size: 15px;
+    line-height: 1.65;
+    margin-bottom: 22px;
+  }
+  .login-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 18px;
+  }
+  .login-note {
+    color: #777;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+  .btn-login {
+    border: 0;
+    border-radius: 999px;
+    background: #050505;
+    color: #fff;
+    padding: 13px 22px;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .btn-login:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 14px 28px rgba(0,0,0,0.12);
+  }
+  .btn-login i { color: #e5137e; }
+  .section {
+    background: #fff;
+    border: 1px solid #e7e7e7;
+    border-radius: 14px;
+    padding: 26px;
+    margin-bottom: 16px;
+    box-shadow: 0 14px 34px rgba(0,0,0,0.055);
+  }
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding-bottom: 17px;
+    border-bottom: 1px solid #ededed;
+    margin-bottom: 20px;
+  }
+  .section-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: rgba(229,19,126,0.1);
+    color: #e5137e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .section-title {
+    color: #141414;
+    font-size: 19px;
+    font-weight: 780;
+  }
+  .section-desc {
+    color: #6a6a6a;
+    font-size: 14px;
+    line-height: 1.45;
+    margin-top: 4px;
+  }
+  .row {
+    display: grid;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .row:last-child { margin-bottom: 0; }
+  .row.two { grid-template-columns: 1fr 1fr; }
+  .row.one { grid-template-columns: 1fr; }
+  .field label {
+    display: block;
+    color: #555;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.55px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .req { color: #e5137e; }
+  input, select, textarea {
+    width: 100%;
+    border: 1px solid #dedede;
+    border-radius: 9px;
+    background: #fbfbfb;
+    color: #151515;
+    font: inherit;
+    font-size: 16px;
+    padding: 12px 14px;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  select {
+    appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, #777 50%), linear-gradient(135deg, #777 50%, transparent 50%);
+    background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%;
+    background-size: 5px 5px, 5px 5px;
+    background-repeat: no-repeat;
+  }
+  textarea {
+    min-height: 120px;
+    resize: vertical;
+    line-height: 1.55;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: #e5137e;
+    box-shadow: 0 0 0 3px rgba(229,19,126,0.09);
+  }
+  input::placeholder, textarea::placeholder { color: #aaa; }
+  .password-wrap {
+    position: relative;
+  }
+  .password-wrap input {
+    height: 52px;
+    font-size: 17px;
+    padding-left: 44px;
+    padding-right: 46px;
+    letter-spacing: 1px;
+  }
+  .password-wrap .field-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #a3a3a3;
+    font-size: 19px;
+    pointer-events: none;
+  }
+  .password-wrap input:focus ~ .field-icon {
+    color: #e5137e;
+  }
+  .password-toggle {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    border: 0;
+    background: transparent;
+    color: #999;
+    font-size: 19px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: color 0.15s, background 0.15s;
+  }
+  .password-toggle:hover {
+    color: #e5137e;
+    background: rgba(229,19,126,0.08);
+  }
+  .hint {
+    display: block;
+    color: #777;
+    font-size: 12px;
+    line-height: 1.45;
+    margin-top: 6px;
+  }
+  .check-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .check-card {
+    border: 1px solid #e1e1e1;
+    border-radius: 12px;
+    padding: 14px;
+    background: #fcfcfc;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s, box-shadow 0.15s, transform 0.15s;
+  }
+  .check-card:hover {
+    border-color: rgba(229,19,126,0.45);
+    transform: translateY(-1px);
+  }
+  .check-card.active {
+    border-color: #e5137e;
+    background: rgba(229,19,126,0.055);
+    box-shadow: 0 12px 28px rgba(229,19,126,0.09);
+  }
+  .check-card input {
+    width: 18px;
+    height: 18px;
+    accent-color: #e5137e;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+  .check-card strong {
+    display: block;
+    color: #161616;
+    font-size: 15px;
+    margin-bottom: 3px;
+  }
+  .check-card span {
+    color: #666;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .conditional-section {
+    display: none;
+  }
+  .conditional-section.show {
+    display: block;
+  }
+  .inventory-box {
+    border: 1px solid #e3e3e3;
+    border-radius: 12px;
+    background: #fafafa;
+    padding: 16px;
+  }
+  .inventory-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .inventory-head strong {
+    color: #171717;
+    font-size: 15px;
+  }
+  .btn-small {
+    border: 0;
+    border-radius: 999px;
+    background: #e5137e;
+    color: #fff;
+    padding: 9px 13px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .inventory-list {
+    display: grid;
+    gap: 12px;
+  }
+  .inventory-item {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 10px;
+    align-items: end;
+    border-top: 1px solid #e5e5e5;
+    padding-top: 12px;
+  }
+  .inventory-item:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+  .btn-remove {
+    border: 1px solid #dedede;
+    border-radius: 9px;
+    background: #fff;
+    color: #777;
+    min-height: 44px;
+    padding: 0 12px;
+    cursor: pointer;
+  }
+  .btn-remove:hover {
+    color: #e5137e;
+    border-color: #e5137e;
+  }
+  .error-msg {
+    display: none;
+    background: rgba(201,48,44,0.1);
+    border: 1px solid rgba(201,48,44,0.25);
+    border-radius: 10px;
+    color: #bd2525;
+    font-size: 14px;
+    padding: 13px 16px;
+    margin-bottom: 14px;
+  }
+  .error-msg.show { display: block; }
+  .btn-submit {
+    width: 100%;
+    border: 0;
+    border-radius: 12px;
+    background: #e5137e;
+    color: #fff;
+    padding: 16px;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .btn-submit:disabled {
+    background: #999;
+    cursor: not-allowed;
+  }
+  .success-screen {
+    display: none;
+    text-align: center;
+    padding: 70px 24px;
+  }
+  .success-screen.show { display: block; }
+  .success-icon {
+    color: #1d9e75;
+    font-size: 58px;
+    margin-bottom: 18px;
+  }
+  .success-title {
+    color: #111;
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+  .success-sub {
+    color: #5f5f5f;
+    font-size: 15px;
+    line-height: 1.65;
+    max-width: 440px;
+    margin: 0 auto;
+  }
+  .form-body { display: none; }
+  .form-body.show { display: block; }
+  .form-body.hide { display: none; }
+  .login-screen.hide { display: none; }
+  @media (max-width: 680px) {
+    .header { padding: 20px; }
+    .brand-logo { width: 118px; }
+    .brand-copy { display: none; }
+    .secure-pill { display: none; }
+    .content { padding: 28px 16px 52px; }
+    .row.two, .check-grid, .inventory-item { grid-template-columns: 1fr; }
+    .intro h1 { font-size: 28px; }
+  }
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="brand">
+    <img class="brand-logo" src="data:image/png;base64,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" alt="Iceberg Digital">
+    <div class="brand-copy">
+      <strong>Employee Update</strong>
+      <span>People Ops request</span>
+    </div>
+  </div>
+  <div class="secure-pill">
+    <i class="ti ti-shield-lock"></i>
+    Secure request
+  </div>
+</header>
+
+<main class="content">
+  <div class="intro">
+    <h1>Update your employee record</h1>
+    <p>Use this form only when something changes after your first registration, such as a new company device, personal device, health insurance status, T-shirt status or contact details.</p>
+  </div>
+
+  <div class="notice">
+    <i class="ti ti-lock-access"></i>
+    <p>This form does not display existing employee data. It only sends a new update request to People Ops using your Employee ID / Update Code and Password.</p>
+  </div>
+
+  <div class="login-screen" id="loginScreen">
+    <section class="login-card">
+      <div class="login-badge"><i class="ti ti-lock-check"></i></div>
+      <h2>Employee Update Login</h2>
+      <p>Confirm your identity first. After this step, you can choose only the employee record details you want People Ops to update.</p>
+
+      <div class="row two">
+        <div class="field" id="f-employeeCode">
+          <label>Employee ID <span class="req">*</span></label>
+          <input type="text" id="employeeCode" placeholder="e.g. ICEBERG-FG" autocomplete="off">
+          <span class="hint">Use the ID shown after your first employee registration.</span>
+        </div>
+        <div class="field" id="f-workEmail">
+          <label>Work Email <span class="req">*</span></label>
+          <input type="email" id="workEmail" placeholder="name@iceberg-digital.co.uk" autocomplete="email">
+        </div>
+      </div>
+
+      <div class="row one">
+        <div class="field password-wrap" id="f-privateUpdatePin">
+          <label>Password <span class="req">*</span></label>
+          <input type="password" id="privateUpdatePin" placeholder="At least 6 characters" maxlength="16" autocomplete="current-password">
+          <i class="ti ti-lock field-icon"></i>
+          <button class="password-toggle" type="button" onclick="togglePasswordVisibility()" aria-label="Show password">
+            <i class="ti ti-eye" id="passwordToggleIcon"></i>
+          </button>
+          <span class="hint">Letters and numbers are allowed.</span>
+        </div>
+      </div>
+
+      <div class="row one">
+        <div class="field" id="f-fullName">
+          <label>Full Name <span class="req">*</span></label>
+          <input type="text" id="fullName" placeholder="Your full name" autocomplete="name">
+        </div>
+      </div>
+
+      <div class="error-msg" id="loginError">
+        <i class="ti ti-alert-circle"></i>
+        Please complete your Employee ID, work email, Password and full name.
+      </div>
+
+      <div class="login-actions">
+        <span class="login-note">Your existing employee data will not be shown on this page.</span>
+        <button class="btn-login" type="button" onclick="continueToUpdate()">
+          Continue
+          <i class="ti ti-arrow-right"></i>
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <div class="form-body" id="formBody">
+    <section class="section">
+      <div class="section-head">
+        <div class="section-icon"><i class="ti ti-edit"></i></div>
+        <div>
+          <div class="section-title">What changed?</div>
+          <div class="section-desc">Choose one or more areas that need updating</div>
+        </div>
+      </div>
+
+      <div class="check-grid" id="updateAreas">
+        <label class="check-card">
+          <input type="checkbox" value="Company inventory" onchange="toggleUpdatePanels()">
+          <span><strong>Company inventory</strong>New Iceberg-owned device or equipment</span>
+        </label>
+        <label class="check-card">
+          <input type="checkbox" value="Personal device" onchange="toggleUpdatePanels()">
+          <span><strong>Personal device</strong>Using or changing a personal computer for work</span>
+        </label>
+        <label class="check-card">
+          <input type="checkbox" value="Health insurance" onchange="toggleUpdatePanels()">
+          <span><strong>Health insurance</strong>Insurance status or start date changed</span>
+        </label>
+        <label class="check-card">
+          <input type="checkbox" value="Iceberg T-shirt" onchange="toggleUpdatePanels()">
+          <span><strong>Iceberg T-shirt</strong>T-shirt status changed</span>
+        </label>
+        <label class="check-card">
+          <input type="checkbox" value="Contact details" onchange="toggleUpdatePanels()">
+          <span><strong>Contact details</strong>Phone, address or alternative contact changed</span>
+        </label>
+        <label class="check-card">
+          <input type="checkbox" value="Other" onchange="toggleUpdatePanels()">
+          <span><strong>Other</strong>Something else People Ops should review</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="section conditional-section" id="companyInventoryPanel">
+      <div class="section-head">
+        <div class="section-icon"><i class="ti ti-devices"></i></div>
+        <div>
+          <div class="section-title">Company inventory update</div>
+          <div class="section-desc">Add any Iceberg-owned equipment that should be added or changed in the inventory record</div>
+        </div>
+      </div>
+
+      <div class="inventory-box">
+        <div class="inventory-head">
+          <strong>Company-owned equipment update</strong>
+          <button class="btn-small" type="button" onclick="addInventoryItem()">+ Add item</button>
+        </div>
+        <div class="inventory-list" id="inventoryList">
+          <div class="inventory-item">
+            <div class="field">
+              <label>Device Type</label>
+              <select class="inventory-type">
+                <option value="">Select device type</option>
+                <option value="MacBook">MacBook</option>
+                <option value="Windows laptop">Windows laptop</option>
+                <option value="Desktop computer">Desktop computer</option>
+                <option value="Monitor">Monitor</option>
+                <option value="Keyboard / mouse">Keyboard / mouse</option>
+                <option value="Headset">Headset</option>
+                <option value="USB flash drive">USB flash drive</option>
+                <option value="External hard drive / SSD">External hard drive / SSD</option>
+                <option value="Laptop charger">Laptop charger</option>
+                <option value="USB-C adapter / hub">USB-C adapter / hub</option>
+                <option value="HDMI / display adapter">HDMI / display adapter</option>
+                <option value="Webcam">Webcam</option>
+                <option value="Microphone">Microphone</option>
+                <option value="Tablet">Tablet</option>
+                <option value="Mobile phone">Mobile phone</option>
+                <option value="SIM card">SIM card</option>
+                <option value="Access card">Access card</option>
+                <option value="YubiKey">YubiKey</option>
+                <option value="Security key">Security key</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Model / Details</label>
+              <input class="inventory-details" type="text" placeholder="e.g. MacBook Air M2, YubiKey, access card">
+            </div>
+            <button class="btn-remove" type="button" onclick="removeInventoryItem(this)" aria-label="Remove item">
+              <i class="ti ti-trash"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section conditional-section" id="personalDevicePanel">
+      <div class="section-head">
+        <div class="section-icon"><i class="ti ti-device-laptop"></i></div>
+        <div>
+          <div class="section-title">Personal device update</div>
+          <div class="section-desc">Use this if you are starting, stopping or changing a personal computer used for work</div>
+        </div>
+      </div>
+
+      <div class="row two">
+        <div class="field">
+          <label>Personal Device for Work</label>
+          <select id="personalDeviceStatus">
+            <option value="">Select status</option>
+            <option value="Yes">Yes</option>
+            <option value="No">No</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Personal Device Details</label>
+          <input type="text" id="personalDeviceDetails" placeholder="e.g. Personal MacBook Pro M1">
+        </div>
+      </div>
+    </section>
+
+    <section class="section conditional-section" id="healthInsurancePanel">
+      <div class="section-head">
+        <div class="section-icon"><i class="ti ti-heart-handshake"></i></div>
+        <div>
+          <div class="section-title">Health insurance update</div>
+          <div class="section-desc">Share whether health insurance is active and the start date if applicable</div>
+        </div>
+      </div>
+
+      <div class="row two">
+        <div class="field">
+          <label>Health Insurance Status</label>
+          <select id="healthInsuranceStatus" onchange="toggleInsuranceDate()">
+            <option value="">Select status</option>
+            <option value="Yes">Yes</option>
+            <option value="No">No</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Insurance Start Date <span style="font-size:11px;color:#888;">(if yes)</span></label>
+          <input type="text" id="healthInsuranceDate" placeholder="DD.MM.YYYY" maxlength="10" oninput="fmtDate(this)" disabled>
+        </div>
+      </div>
+    </section>
+
+    <section class="section conditional-section" id="tshirtPanel">
+      <div class="section-head">
+        <div class="section-icon"><i class="ti ti-shirt"></i></div>
+        <div>
+          <div class="section-title">Iceberg T-shirt update</div>
+          <div class="section-desc">Tell People Ops whether you have one, do not have one or need one</div>
+        </div>
+      </div>
+
+      <div class="row one">
+        <div class="field">
+          <label>Iceberg T-shirt Status</label>
+          <select id="tshirtStatus">
+            <option value="">Select status</option>
+            <option value="Has">Has</option>
+            <option value="Does not have">Does not have</option>
+            <option value="Needs one">Needs one</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="section conditional-section" id="contactPanel">
+      <div class="section-head">
+        <div class="section-icon"><i class="ti ti-address-book"></i></div>
+        <div>
+          <div class="section-title">Contact details update</div>
+          <div class="section-desc">Add the new phone number, address or alternative contact details</div>
+        </div>
+      </div>
+
+      <div class="row one">
+        <div class="field">
+          <label>Contact Details Update</label>
+          <input type="text" id="contactUpdate" placeholder="e.g. New phone number or address">
+        </div>
+      </div>
+    </section>
+
+    <section class="section conditional-section" id="otherPanel">
+      <div class="section-head">
+        <div class="section-icon"><i class="ti ti-message-circle"></i></div>
+        <div>
+          <div class="section-title">Other update</div>
+          <div class="section-desc">Use this for anything else People Ops should review</div>
+        </div>
+      </div>
+
+      <div class="row one">
+        <div class="field" id="f-updateDetails">
+          <label>Update Details</label>
+          <textarea id="updateDetails" placeholder="Briefly explain what changed and what People Ops should update."></textarea>
+        </div>
+      </div>
+    </section>
+
+    <div class="error-msg" id="errorMsg">
+      <i class="ti ti-alert-circle"></i>
+      Please complete the required fields before submitting.
+    </div>
+
+    <button class="btn-submit" id="submitButton" onclick="submitUpdate()">
+      <i class="ti ti-send"></i>
+      Submit Update Request
+    </button>
+  </div>
+
+  <div class="success-screen" id="successScreen">
+    <div class="success-icon"><i class="ti ti-circle-check"></i></div>
+    <div class="success-title">Update request received</div>
+    <div class="success-sub">Thanks, your update request has been sent to People Ops. They will review it before updating the main employee record.</div>
+  </div>
+</main>
+
+<script>
+  const UPDATE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzN3UecxfoYgkuMuuc3kNDlgQi3W_M6y6-e_9xt6n1ZgZzRM1l94yj8djRcJXGsdYkUTw/exec";
+
+  function fieldValue(id) {
+    return document.getElementById(id).value.trim();
+  }
+
+  function onlyDigits(el, max) {
+    el.value = el.value.replace(/\D/g, "").slice(0, max);
+  }
+
+  function fmtDate(el) {
+    let v = el.value.replace(/\D/g, "");
+    if (v.length > 2) v = v.slice(0, 2) + "." + v.slice(2);
+    if (v.length > 5) v = v.slice(0, 5) + "." + v.slice(5, 9);
+    el.value = v;
+  }
+
+  function togglePasswordVisibility() {
+    const input = document.getElementById("privateUpdatePin");
+    const icon = document.getElementById("passwordToggleIcon");
+    const isHidden = input.type === "password";
+    input.type = isHidden ? "text" : "password";
+    icon.classList.toggle("ti-eye", !isHidden);
+    icon.classList.toggle("ti-eye-off", isHidden);
+  }
+
+  function toggleInsuranceDate() {
+    const status = document.getElementById("healthInsuranceStatus");
+    const date = document.getElementById("healthInsuranceDate");
+    const enabled = status.value === "Yes";
+    date.disabled = !enabled;
+    if (!enabled) date.value = "";
+  }
+
+  const updatePanelMap = {
+    "Company inventory": "companyInventoryPanel",
+    "Personal device": "personalDevicePanel",
+    "Health insurance": "healthInsurancePanel",
+    "Iceberg T-shirt": "tshirtPanel",
+    "Contact details": "contactPanel",
+    "Other": "otherPanel"
+  };
+
+  function toggleUpdatePanels() {
+    document.querySelectorAll("#updateAreas input").forEach(input => {
+      const card = input.closest(".check-card");
+      const panel = document.getElementById(updatePanelMap[input.value]);
+      if (card) card.classList.toggle("active", input.checked);
+      if (panel) panel.classList.toggle("show", input.checked);
+    });
+  }
+
+  function inventoryOptions() {
+    return `
+      <option value="">Select device type</option>
+      <option value="MacBook">MacBook</option>
+      <option value="Windows laptop">Windows laptop</option>
+      <option value="Desktop computer">Desktop computer</option>
+      <option value="Monitor">Monitor</option>
+      <option value="Keyboard / mouse">Keyboard / mouse</option>
+      <option value="Headset">Headset</option>
+      <option value="USB flash drive">USB flash drive</option>
+      <option value="External hard drive / SSD">External hard drive / SSD</option>
+      <option value="Laptop charger">Laptop charger</option>
+      <option value="USB-C adapter / hub">USB-C adapter / hub</option>
+      <option value="HDMI / display adapter">HDMI / display adapter</option>
+      <option value="Webcam">Webcam</option>
+      <option value="Microphone">Microphone</option>
+      <option value="Tablet">Tablet</option>
+      <option value="Mobile phone">Mobile phone</option>
+      <option value="SIM card">SIM card</option>
+      <option value="Access card">Access card</option>
+      <option value="YubiKey">YubiKey</option>
+      <option value="Security key">Security key</option>
+      <option value="Other">Other</option>
+    `;
+  }
+
+  function addInventoryItem() {
+    const list = document.getElementById("inventoryList");
+    const item = document.createElement("div");
+    item.className = "inventory-item";
+    item.innerHTML = `
+      <div class="field">
+        <label>Device Type</label>
+        <select class="inventory-type">${inventoryOptions()}</select>
+      </div>
+      <div class="field">
+        <label>Model / Details</label>
+        <input class="inventory-details" type="text" placeholder="e.g. MacBook Air M2, YubiKey, access card">
+      </div>
+      <button class="btn-remove" type="button" onclick="removeInventoryItem(this)" aria-label="Remove item">
+        <i class="ti ti-trash"></i>
+      </button>
+    `;
+    list.appendChild(item);
+  }
+
+  function removeInventoryItem(button) {
+    const list = document.getElementById("inventoryList");
+    const item = button.closest(".inventory-item");
+    if (!item) return;
+    if (list.children.length === 1) {
+      item.querySelector(".inventory-type").value = "";
+      item.querySelector(".inventory-details").value = "";
+      return;
+    }
+    item.remove();
+  }
+
+  function collectInventory() {
+    return Array.from(document.querySelectorAll(".inventory-item"))
+      .map((item, index) => {
+        const type = item.querySelector(".inventory-type").value;
+        const details = item.querySelector(".inventory-details").value.trim();
+        if (!type && !details) return "";
+        return `${index + 1}. ${type || "Device"}${details ? " - " + details : ""}`;
+      })
+      .filter(Boolean)
+      .join("\n");
+  }
+
+  function collectUpdateAreas() {
+    return Array.from(document.querySelectorAll("#updateAreas input:checked"))
+      .map(input => input.value)
+      .join(", ");
+  }
+
+  function hasUpdateArea(area) {
+    return Array.from(document.querySelectorAll("#updateAreas input:checked"))
+      .some(input => input.value === area);
+  }
+
+  function showError(message) {
+    const box = document.getElementById("errorMsg");
+    box.innerHTML = `<i class="ti ti-alert-circle"></i> ${message}`;
+    box.classList.add("show");
+    box.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  async function submitUpdate() {
+    const required = ["employeeCode", "workEmail", "privateUpdatePin", "fullName"];
+    let valid = true;
+
+    required.forEach(id => {
+      const field = document.getElementById("f-" + id);
+      if (!fieldValue(id)) {
+        if (field) field.style.borderColor = "#c9302c";
+        valid = false;
+      } else if (field) {
+        field.style.borderColor = "";
+      }
+    });
+
+    if (document.getElementById("privateUpdatePin").value.trim().length < 6) {
+      const field = document.getElementById("f-privateUpdatePin");
+      if (field) field.style.borderColor = "#c9302c";
+      valid = false;
+    }
+
+    const updateAreas = collectUpdateAreas();
+    if (!updateAreas) {
+      valid = false;
+      showError("Please choose at least one update area.");
+      return;
+    }
+
+    if (!valid) {
+      showError("Please complete Employee ID / Update Code, work email, Password with at least 6 characters and full name.");
+      return;
+    }
+
+    if (!UPDATE_SCRIPT_URL) {
+      showError("This update form is not connected yet. Add the Google Apps Script URL before sending.");
+      return;
+    }
+
+    const submitButton = document.getElementById("submitButton");
+    submitButton.disabled = true;
+    submitButton.innerHTML = '<i class="ti ti-loader-2"></i> Submitting...';
+
+    const payload = {
+      updateDate: new Date().toISOString(),
+      requestId: "UPD-" + Date.now().toString(36).toUpperCase(),
+      employeeCode: fieldValue("employeeCode"),
+      workEmail: fieldValue("workEmail"),
+      privateUpdatePin: fieldValue("privateUpdatePin"),
+      fullName: fieldValue("fullName"),
+      updateAreas,
+      companyInventoryUpdate: hasUpdateArea("Company inventory") ? collectInventory() : "",
+      personalDeviceStatus: hasUpdateArea("Personal device") ? fieldValue("personalDeviceStatus") : "",
+      personalDeviceDetails: hasUpdateArea("Personal device") ? fieldValue("personalDeviceDetails") : "",
+      healthInsuranceStatus: hasUpdateArea("Health insurance") ? fieldValue("healthInsuranceStatus") : "",
+      healthInsuranceDate: hasUpdateArea("Health insurance") ? fieldValue("healthInsuranceDate") : "",
+      tshirtStatus: hasUpdateArea("Iceberg T-shirt") ? fieldValue("tshirtStatus") : "",
+      contactUpdate: hasUpdateArea("Contact details") ? fieldValue("contactUpdate") : "",
+      updateDetails: hasUpdateArea("Other") ? fieldValue("updateDetails") : "",
+      status: "New"
+    };
+
+    try {
+      await fetch(UPDATE_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+
+      document.getElementById("formBody").classList.add("hide");
+      document.getElementById("successScreen").classList.add("show");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } catch (error) {
+      submitButton.disabled = false;
+      submitButton.innerHTML = '<i class="ti ti-send"></i> Submit Update Request';
+      showError("We could not submit the update request yet. Please try again.");
+    }
+  }
+</script>
+</body>
+</html>

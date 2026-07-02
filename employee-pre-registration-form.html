@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Iceberg Digital — Employee Pre-Registration Form</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.10.0/dist/tabler-icons.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background:
+      linear-gradient(180deg, #ffffff 0%, #f8f8f8 42%, #f3f3f3 100%);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    min-height: 100vh;
+    color: #181818;
+  }
+  .header {
+    background: #050505;
+    border-bottom: 3px solid #e5137e;
+    padding: 22px 36px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo-wrap {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .logo-wrap img {
+    height: 72px !important;
+    width: auto;
+    display: block;
+  }
+  .logo-icon {
+    width: 44px; height: 44px;
+    background: #111;
+    border: 0.5px solid #2a2a2a;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .logo-text { display: flex; flex-direction: column; }
+  .logo-name {
+    font-size: 20px; font-weight: 700; color: #fff;
+    letter-spacing: -0.5px; line-height: 1;
+  }
+  .logo-name em { color: #e5137e; font-style: normal; }
+  .logo-tagline { font-size: 9px; color: #555; letter-spacing: 1px; margin-top: 3px; text-transform: uppercase; }
+  .header-spacer { flex: 1; }
+  .header-badge {
+    font-size: 12px; color: #f2f2f2;
+    border: 0.5px solid rgba(255,255,255,0.18);
+    padding: 7px 14px; border-radius: 20px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .header-badge i { font-size: 14px; color: #e5137e; }
+
+  .content {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 36px 24px 60px;
+  }
+
+  .page-intro { margin-bottom: 28px; }
+  .page-intro h1 { font-size: 30px; font-weight: 750; color: #111; margin-bottom: 10px; letter-spacing: -0.3px; }
+  .page-intro p { font-size: 16px; color: #5f5f5f; line-height: 1.65; }
+
+  .progress-bar {
+    display: none;
+    gap: 0;
+    background: #111;
+    border: 0.5px solid #1e1e1e;
+    border-radius: 10px;
+    padding: 4px;
+    margin-bottom: 24px;
+  }
+  .progress-step {
+    flex: 1; text-align: center;
+    font-size: 11px; color: #444;
+    padding: 9px 4px; border-radius: 7px;
+    transition: all 0.25s;
+    font-weight: 400;
+  }
+  .progress-step.active { background: #e5137e; color: #fff; font-weight: 500; }
+  .progress-step.done { color: #1d9e75; }
+
+  .section {
+    background: #fff;
+    border: 1px solid #e6e6e6;
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: 0 14px 34px rgba(0,0,0,0.055);
+  }
+  .section-head {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 20px; padding-bottom: 16px;
+    border-bottom: 1px solid #eeeeee;
+  }
+  .section-icon {
+    width: 34px; height: 34px; border-radius: 8px;
+    background: rgba(229,19,126,0.1);
+    display: flex; align-items: center; justify-content: center;
+    color: #e5137e; font-size: 17px; flex-shrink: 0;
+  }
+  .section-title { font-size: 18px; font-weight: 750; color: #151515; }
+  .section-desc { font-size: 14px; color: #6b6b6b; margin-top: 4px; line-height: 1.45; }
+
+  .row { display: grid; gap: 16px; margin-bottom: 16px; }
+  .row.two   { grid-template-columns: 1fr 1fr; }
+  .row.three { grid-template-columns: 1fr 1fr 1fr; }
+  .row.one   { grid-template-columns: 1fr; }
+
+  .field label {
+    display: block; font-size: 12px; color: #555;
+    text-transform: uppercase; letter-spacing: 0.6px;
+    margin-bottom: 7px;
+  }
+  .field label .req { color: #e5137e; margin-left: 2px; }
+  .field input[type="text"],
+  .field input[type="email"],
+  .field input[type="tel"],
+  .field input[type="password"],
+  .field select,
+  .field textarea {
+    width: 100%;
+    background: #fbfbfb;
+    border: 1px solid #dedede;
+    border-radius: 8px;
+    color: #151515;
+    font-size: 16px;
+    padding: 12px 14px;
+    outline: none;
+    font-family: inherit;
+    transition: border-color 0.15s;
+  }
+  .field select {
+    appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, #777 50%), linear-gradient(135deg, #777 50%, transparent 50%);
+    background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%;
+    background-size: 5px 5px, 5px 5px;
+    background-repeat: no-repeat;
+  }
+  .field input::placeholder,
+  .field textarea::placeholder { color: #a5a5a5; }
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus { border-color: #e5137e; }
+  .field input:disabled,
+  .field select:disabled,
+  .field textarea:disabled {
+    background: #eeeeee;
+    color: #8a8a8a;
+    cursor: not-allowed;
+  }
+  .field textarea { resize: vertical; min-height: 80px; line-height: 1.5; }
+  .field.error input,
+  .field.error select,
+  .field.error textarea { border-color: #c9302c !important; }
+  .field .hint { font-size: 12px; color: #777; margin-top: 6px; line-height: 1.45; }
+
+  .password-wrap {
+    position: relative;
+  }
+  .password-wrap input {
+    height: 52px;
+    font-size: 17px;
+    padding-left: 44px;
+    padding-right: 46px;
+    letter-spacing: 1px;
+  }
+  .password-wrap .field-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #a3a3a3;
+    font-size: 19px;
+    pointer-events: none;
+  }
+  .password-wrap input:focus ~ .field-icon {
+    color: #e5137e;
+  }
+  .password-toggle {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    border: 0;
+    background: transparent;
+    color: #999;
+    font-size: 19px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: color 0.15s, background 0.15s;
+  }
+  .password-toggle:hover {
+    color: #e5137e;
+    background: rgba(229,19,126,0.08);
+  }
+
+  .inventory-box {
+    background: #fafafa;
+    border: 1px solid #e3e3e3;
+    border-radius: 10px;
+    padding: 16px;
+  }
+  .inventory-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .inventory-head strong {
+    color: #171717;
+    font-size: 15px;
+  }
+  .inventory-head span {
+    display: block;
+    color: #6b6b6b;
+    font-size: 13px;
+    margin-top: 3px;
+  }
+  .btn-small {
+    border: 0;
+    border-radius: 999px;
+    background: #e5137e;
+    color: #fff;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .inventory-list {
+    display: grid;
+    gap: 12px;
+  }
+  .inventory-item {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 10px;
+    align-items: end;
+    border-top: 1px solid #e5e5e5;
+    padding-top: 12px;
+  }
+  .inventory-item:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+  .btn-remove-device {
+    border: 1px solid #dedede;
+    border-radius: 8px;
+    background: #fff;
+    color: #777;
+    min-height: 38px;
+    padding: 0 10px;
+    cursor: pointer;
+  }
+  .btn-remove-device:hover {
+    color: #e5137e;
+    border-color: #e5137e;
+  }
+
+  .upload-zone {
+    border: 1px dashed #cfcfcf;
+    border-radius: 10px;
+    background: #fbfbfb;
+    padding: 22px 16px;
+    text-align: center;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .upload-zone:hover { border-color: #e5137e; background: rgba(229,19,126,0.03); }
+  .upload-zone.ok { border-color: #1d9e75 !important; background: rgba(29,158,117,0.05) !important; border-style: solid; }
+  .upload-zone.error { border-color: #c9302c !important; border-style: solid; }
+  .upload-zone input[type="file"] {
+    position: absolute; inset: 0; opacity: 0; cursor: pointer;
+    width: 100%; height: 100%;
+  }
+  .upload-zone .uicon { font-size: 24px; color: #b9b9b9; margin-bottom: 8px; }
+  .upload-zone.ok .uicon { color: #1d9e75; }
+  .upload-zone .ulabel { font-size: 12px; color: #666; }
+  .upload-zone.ok .ulabel { color: #1d9e75; }
+  .upload-zone .uformats { font-size: 10px; color: #999; margin-top: 4px; }
+  .upload-zone .ufile { font-size: 11px; color: #1d9e75; margin-top: 5px; font-weight: 500; word-break: break-all; }
+  .upload-label-text {
+    display: block; font-size: 12px; color: #555;
+    text-transform: uppercase; letter-spacing: 0.6px;
+    margin-bottom: 7px;
+  }
+  .upload-label-text .req { color: #e5137e; }
+
+  .privacy-box {
+    display: flex; gap: 14px;
+    background: rgba(229,19,126,0.05);
+    border: 0.5px solid rgba(229,19,126,0.15);
+    border-radius: 10px; padding: 16px;
+    margin-bottom: 20px;
+  }
+  .privacy-box i { color: #e5137e; font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+  .privacy-text { font-size: 13px; color: #5f5f5f; line-height: 1.7; }
+  .privacy-text strong { color: #171717; font-weight: 700; }
+
+  .consent-row {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 14px; border: 1px solid #e2e2e2; border-radius: 8px;
+    margin-bottom: 16px; background: #fff;
+  }
+  .consent-row input[type="checkbox"] {
+    width: 16px; height: 16px; flex-shrink: 0;
+    accent-color: #e5137e; cursor: pointer; margin-top: 2px;
+  }
+  .consent-row label {
+    font-size: 14px; color: #5f5f5f; line-height: 1.6; cursor: pointer;
+  }
+  .consent-row label strong { color: #171717; }
+
+  .btn-submit {
+    width: 100%; padding: 14px;
+    background: #e5137e; border: none; border-radius: 10px;
+    color: #fff; font-size: 14px; font-weight: 500;
+    cursor: pointer; font-family: inherit;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    transition: background 0.15s, transform 0.1s;
+    letter-spacing: 0.2px;
+  }
+  .btn-submit:hover { background: #c90e6b; }
+  .btn-submit:active { transform: scale(0.99); }
+  .btn-submit:disabled {
+    background: #9d9d9d;
+    cursor: not-allowed;
+    transform: none;
+  }
+  .btn-submit i { font-size: 18px; }
+
+  .error-msg {
+    display: none;
+    background: rgba(201,48,44,0.1);
+    border: 0.5px solid rgba(201,48,44,0.3);
+    border-radius: 8px; padding: 12px 16px;
+    font-size: 12px; color: #e57373; margin-bottom: 14px;
+  }
+  .error-msg.show { display: block; }
+
+  .success-screen {
+    display: none; text-align: center; padding: 60px 24px;
+  }
+  .success-screen.show { display: block; }
+  .success-icon { font-size: 56px; color: #1d9e75; margin-bottom: 20px; }
+  .success-title { font-size: 20px; font-weight: 650; color: #111; margin-bottom: 10px; }
+  .success-sub { font-size: 13px; color: #5f5f5f; line-height: 1.7; max-width: 380px; margin: 0 auto; }
+  .success-divider { width: 40px; height: 2px; background: #e5137e; margin: 24px auto; border-radius: 2px; }
+  .success-ref { font-size: 11px; color: #777; }
+  .employee-id-card {
+    max-width: 420px;
+    margin: 24px auto 0;
+    border: 1px solid rgba(229,19,126,0.24);
+    border-radius: 14px;
+    background: rgba(229,19,126,0.055);
+    padding: 18px;
+  }
+  .employee-id-label {
+    color: #555;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .employee-id-code {
+    color: #111;
+    font-size: 24px;
+    font-weight: 850;
+    letter-spacing: 0.5px;
+  }
+  .employee-id-note {
+    color: #666;
+    font-size: 12px;
+    line-height: 1.5;
+    margin-top: 8px;
+  }
+
+  .form-body { }
+  .form-body.hide { display: none; }
+
+  @media (max-width: 600px) {
+    .row.two, .row.three, .inventory-item { grid-template-columns: 1fr; }
+    .content { padding: 24px 16px 48px; }
+    .header { padding: 14px 16px; }
+    .logo-wrap img { height: 58px !important; }
+    .header-badge { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="logo-wrap">
+    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAb8AAAG/CAMAAAD/zSlAAAAAulBMVEUAAAD////5+fl0dHTu7u5MTEz8/PzmAH4EBAStra3x8fERERFgYGA0NDSRkZHQ0NC7u7vHx8fh4eHn5+dWVlZ+fn7Z2dlEREShoaEbGxtlZWU+Pj6ampoiIiK0tLSeCFfwAIaIiIgqKioSBArfA4ILAAAlCBKSDk00CielB1TwCX/fDXpIBibOCnE/ByLoAYXCDmp/Dk0bBw5mCjwfBBW7CGBYEDm2EmZVDy0qBBXXCGo7BymMDlRgEzRlEz0jAAAZXElEQVR4nO2diZrjxnWFsQsAiX1fCBmQ5LFnItly4kSJk/d/rdSKHSRa06I4o/N/0nQ3yUKBdWq5VXXrQlEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB8wdi/9w0A8EflYrZRHDhp9eR87cG7PTnLrw9bKTqVE6VPzbkoE9W5PDXLr5E0J9JZ7H+jflquNs8X+n0uXqBOJMXT8h0iWmmg3+fSzuSz1PBp+eqszUO/z6SI1QXeszLmzR76fRa2cl3Kp/bPytqCfu+BvtLPeVK+gwr93oNspd+zBkAT+r0L9Uq/9kn5XqHfu2AaS/2eNYWHfu9DFS7kS55VntDvndDd+fwve1a20O+96DXVkgKWT9tHgn7vRi+HQLe8PW0jEPq9H1cn1sjQ1z1v9Rr6vSu2V5hFU6234X9dWzyX6uX0u3vbX657wsVrCpPSnN9rvZDqoPe+39dm4R0ItK/fIDIrmqN0e1Qn8tsyeM3yGw2NqZdhRHD6tBiWn/bM5vwNPRvPLCib/feh7p3c5daNG4dtduY7pD3rjjla3vVXVqSrKrzV73LNyiDhKS0jd0S6R1yufTfPz8l2p7A39g0LeUmT5JW7/eIy0Xwq7EZtPSsP3Skd/2X6ihWXNs4JsTl7jRR30wazuQUr1rzT71zHJon0cLWhoapG1Ff8zRkL/chbgx8lq3RJ5D/26Og3ydQkzC6b/DL6DfOoYfXI7PhN+uN33bkMkbC/iMvojuP4jv+4KH8XLg6/4WXFLRNr/Y3IC25+b4UmzV1V3SRTtXizrbFqf368TbWbbkmdazvJSCvcmGI+r0psf7qVWklB0v3LkOuI6uqkod5dgxdtgFw/a67fRd//RpTI3NRujtcdplGp7PM0k37k1Xpb+SXxVTk0H8zoOL/gtkzms/pB/QuKfPyQ//C21ZBuiF7KJojzJnrRIXCrX3PvK6nGfqvQNz3nHK1ddIaz9ueVe21WYvmXA/109zARwc0W+Y36mbO6wvSr7922pSa0CZZ6OJR68HnF/Jux0S8dq6hlLb+NwNmxRXttVwZxBfJvNC/QSb8iGNNtk9PUXbMnYNXKa6/uUf6ldXPhhX7N1Posrl/mLi6jGUnCLDbypzDcStLSwy5tA/1F5xFr/a7uvCSTsPT9tgyNeQGHw/oipTVPZETEYHPC5biSz5wzpH5KI6s/TU3MVZqZszScAm9bcNWyhyD5EcJ4kd+8vQj9zMVyvb9cPVQDv05T00xTvZz36ETAwnfaZy5vvImVfro1VmI30qcxe9Bz+VUtNVo6ytiOOk80Nc/ClxqSt2cWrtCvbKYSd8PrdMGmnZlP8WbguYTqWJu08Dq17GJuduXT60I/R75pdPVgM7NmvO1s0akU4XRn1CnhRW0XytL+rMe6bzjrcqujsZNc9IZKOX7XxFk3zTQa2/MkoNBPmO3k7aRcp8uCUYl4WLbAy9T68nY9yaA3KVIGYzqunyU0icVcTnofkGFuOzloolHB563r/xoW+k3je0Q7jNWNX7KYl42ldrN3e6mq5pjKFn00FHM5Jq39pja+33RO2E/3MizeGauL23o75mmfS1lCKa7PPZQt1tqigiaylesodGjuXMb25Yxee9WpH2PqP8lXkOO7Ve6vl03mhj9+47HJuvV+NzP4ssClf81cP0vVyv2Z+mRIlfOXM9kwtvM8judIYaQ/iD91/WrHvpmtNOPVN21Y5p/Ielm8qO1CEe0vp7+PHdPhQssgTQCjFt+pEW1SzZvDuZqYT1rSQXGmH5Fvf9uYTDI92XKt2UfGUo2OvVV7efUrv6OZfmNV6MRlLP/wti+GSBS/rnyy/dFvKt2ZWInayg/bD9vM5YJ98WBgf5PBiPZKG5tmCZ+tWarBO8p5+9MO64o9+Xck4yziEon8w0ObwubTGVbL+IdG/SYPSV6lLCbfIV4yJXtVCbl+dKgYRI/C+3ubQBT8YX3jXiAqLm9LtSip/P7hCdnp8SFppt+9wcVWbsFUgPyVTOQeHE3sOa02TzfqF4/fOhBNy7lzFTJGijHQuL62fqwR+GLm2l1YbbP//AOXcIUnisZlzU8WcHGvhjKjg8+Q2Zg16mc9chlupBEhx2Pxd3I3PzHFoJ9js5JRP9HpT11NfL8aKL5opt3LziCYfkElzyJZ1FxnfPfh27/sLnXqouipCSM8qUljfFQ/xTAZ0YKY2l++WQrYzWw0fXqh+72dEMbAhklRP/xpRjHezVjt7iOGYPe5pyPfANXPooaamA5Zsqv47q8fP334tx0B5aik0dS8zyXzwfv62UoxK7FRv+PBTyaT0xuDzUYvoty7R7VlbGFsxPVX9qiSikH0scNyJe60fPjJ3wlaQK45qRLJN7779k8fv/nxw090JFwmuUYcOtvzz8jA8hHXpw1i1O/RojDJ+Com+S39S6xanzpqmsieYdRvarXC0I735qsrRP1JXnn8o8O6HNbGjoLo983fPn78+89/VlZjjV3dGBWfBS8n2IeISQQZNqV+YtL5gJB/lHW8zqqO3c1PfNYe9TPkEp1sxmfO65iiXE5I/btA9XNYf8PGi1gO1DbT7/vv//bp7z/T9YqDgi5ykujUuQl51tec2p9xJp2wcJN0HKKtU47G0vi/jPqNzU2YlcaJbkOpIl5/XnURhupHhzxRzcfdPabf998QSC/68z8Ok3d0Yf9UTi3PoZ30OzeoiA40G5d63FPJbNFY61G/QK7ottap3psj7IL8RWcQVD/a5kQpyWUVrh/R7ptv/kR+/te//wdbNNxSni0Hpea1Ppz0O2fUdaPY2Ru6T/Fp1nCkfnKJwTnffb6x0jwfqh/9uepi+Pg38vHTP/9zvw8lZRN65gkKZolYdKVO6GecC5ggLMmuEn4satucyi9zZX1Z6WcLU+rccWOTm9ja0w6Xvw2iHx2GbqJqT5bIQj+q4H/9sqcgKSXNOIdm8Y5I6hecK5LLeGt858Fyz2UnfB/jjX4Dn9RZ57r9G/+09qIGDNGPrl2nopJP6wxL/b4nlszHb3/5YSNgvTpD+JB4kPqFJ52CRbrmctcx54hko5+wpLSTayq8tVrXx5/8PSD60fFEdFKzIWHV/oiEf/vm04df/rFSMD12HzvQ7yb1O7soxfvBpKnuuJwdY2z0E1tH2skS4rXGelEPCqIf3YzVH+n3kTXCj//8yV7OBj9Dv7NrGmLSXryzfqdmL8rXoh/pQD9+/PTzT9+tlrQ/R7+TFvm76yf6z5Ml9GX2n/a6//z48ccPf1Y2WxLEqrS0N2Dlw1v7TzGBb+QS3Fuy07Stfl/b+DezX0aXka1+f//wFzoF/GG1o0Tsl6jW30B9kfFDTi27KdJ+yT05Iy/fkp2ub/S7RTxk3zmLcgheXT+D7pSqi6+40e/HD//ie7rrfTcyf3hz2JhBKnLq096oNps/WG/fC1jP30U7Pnfe34xfXT+LSsK/YjKtKAv9Pn2i/3z709ECqC98Z94ELz/33Py9F71tJX87uf4yu8d3WH95Yf1UupEQ87qtr/SjK6CfPvy3vdlEkpS/JvCksHnOmXTCamkXWxhvYq2f8ObIT9lPotK8sn60HDd1kuv3p0//8+2/+JGj3W97C3+Ng6SYiJ/qeG/cT5PuMYqlrDcX5Vo/4eZ6av9BLL+8tH7OtF/tjmsiXL8f//cnJt6OMxqDFcWxL9gBYiFaO9MA+mll9iLKsntjdmv9pJ/rqf0/6/X1owOYPIsgF3V/oPvvn779he4crYq5Sq+MRsqePNxIIFfwUgbra+Wm6AkLQmrGBj2x8bM9ErGDyfOjH93oJ+LWPt5/t2W/9NL6UUNi9NiSb/zjr5++/dfusNdblqWR/6hqfEn5hEXoaWyayOuHWEE+swTCxyqL+2lK//6HG8Y2sVrZ7E8dPetm+w/CAH688Tza5a+tn0XLX3p6yU7lu//7Zev6QmlEIdIdzUoYZ48dIcSQp9H+2VYy62QPJt3cE+4hJSvZ46mbqCH5bvuT11HT+26I9DJfQP/JDhxL/waXW4U/cO3W4x55Ue4C0M9V0n33UTamqPHCX1Zm9tATSZ5lKJeXeWj5iGbLW9hWPzmq5Q8c5ybP7ZfWT6PThtFLkn1NW7q6rtF5wQjJZAT08n5FHqReshR6WYD312Ckn60lLSThjfLIHUVG9iYjnL3Vj3w3WQnZQarDO0+nzbGX1o+tm13kiZxu31OCw31/LDl5EwVlPZhDOLPi4uTyGMo94QvRPU9yNbI7u9twx4MTvNlu2990DKa8o583Ox3/2voxNVJ5TOjOfGCMFiEPDpw6CCKDFMwMR+m5vToLuoDUlfG8qCzjTNzjwbElTifz43/u6DcecVGdw/w9qfEXoB9biyjl/XZHK5O6/Er5qMRoYB8boWOMiXmZt/LFcDczm2XGtTJmZSdOsFmqe3jw6yZPeEqzaqufPdrb+/nTJnldxKZ4bf0s5p9aiVHKYmFedhijTWrTtxnGZ7iE++toXjdWi0XGYwEG+5nJA7Crvnl8aIUW7rccc7QZW+VIP2XeOQa7fbFvzFrfq+snz0/H8kS/CA+2qOC3bjwTPjUkMpkaX02WifhPGWLFUvOlv8t0AlacWFu860XiqPZmkmGOwQvi1QIYu4KsY7Pz0/2efkohh1JV66r1ty1yS+Suvfb6tTxOzpdQ0nisdHHWzIfBqihHnRZjnT1OCElKrV/E9auaWYCczXbRMAVDSrJF7MAhlcdEaV+wvmNTm6Vr5o3w1mSTO0A03km9p5+9iOYTXqcbvzX69FwoLXNeWz9/pp8tj4uwZpg4WV0Mt0s1FHXfTVFZtOXIY1PVR9zQ19PC87wi1fsukW2I9ZLr4WoUcMysqm5NqvuROoX22FnsrMfAFTQWiMjPvOp9OIvARuSThqUQfK3feN8ssEEStn1G6NtoFu1G66X/y2vqZ3MDcha/J553+0YeRFEU5POQOlq/MU/NXJ1/IMmDIMiTRTydaG9wLKK5hScym6UjZu1etKdVzLTd/BbOie6OfuIxdvMxjnqCLP5WjUx5bf1ESLdZ/Cxz9kw5a+c3dRtUzh4XNFdppt+7/ejaw8ylc1lygm1dYSwefLdzAatdLKxEB/pNIRKm9PPbYAH0Xlw/NgFYxB8sD2PDEUWOpmu9u4pFNi+W5Hin7W4gujsbDXQ03s/QEuU+w9zVj5Ed+89pfHn71fXz8pV+yjU4CiCZ9/tTLjqYREeJDOeeo0sTHnlwxweBYXh+dbRfXehQqqx7COdQPzK92c/fYFGF7Ff3P1PE6DXpR265yqJV9Wa/x+1he6DFxRItejFemo/WqOtu2QZ5nKSkPAo1KvK7ZYG6d5OlKPc5t846Pm9Rl7G8XcsS14tLeddiA/Jl9aOjQNYFK/NiSJ11xxLqD4I+KMN10/UGffF4k70y21UcTivKTjjVeGvlVSs4SFfVTrAfVIreXlN382+bO3oxviu8fU96Gz6f4+L1Mic3XEoc+WcDMBR9lLA0rpG39e1+DrMbGHQnEJmF/vXRrU1vp8TcF/kF7W609AfIPc6Lqftt6/d1IV/nP8UBHe2ks+pXwYUejv9K8vPFMPBbXf+3ZKzJh+6D9xK9qSHMM/i1J5UP0p293L6D3dz/BjwTvaOGS7Ae9SqHDfbXnTlNvw2nJQ4WPO/hbEBSqsx7eq1Tw52aoh034HDr0SiDwj11PAAUqp9SbtZPLz7b3ox2nN9Cd62fjJf3VpdT8Pkw/ZSj8e+UfqnYBHzd+GdfJdcsM4V+F7HwOugZnZVUZIZxoc4+VL+KTTfMjD41yb7Za/1s+biP+2EmwTtTJ3QZJaqYfiEz/L1QIy8luuf2it3mzaXTNFWjAdHSgL3j6dQdedX+PLmtEr9yBOWvDd9K+qLIjDii+jEzpTC07urVkVrSrecybhTzmrt17Sm6ZrRFoweaY230K6QHBT07A/2egq3oFt94p6flFa6fnQunZJ05jpZsWyOiDdNzxRmIjq0Aj/rRNeDJEeNVY599lQSJ2OgvYqlfxk9d2HQfYtKP2i8ODQhM3V2rQF22v3R6kMTLxv78KplMfUfqF42hJsyVfsbo+N9L/bj2swewQL5nMkyHinypXz4uXhbaUj/NkQObPo5/TT3fermz9Qx+AyrRXmzqIaxw/YJE2h+FtdIv3OrXib1AfsoDE78no4VyDOukfs64+VOv+s94jFfrj+OfMzU+t3zRqINfMY7cKU8NqZ85jonJSr9enje+xTv6ha+6Z/s108Qu3ca1r4k1zv96NTKHm5fGxko/JdfoozptL7dW+mlJ90fasX0VbPbcq85vO6sLqX4Bsz19QwuiWAtSZr8kVL/A5d4RVuT7jha11C+S7T901KE0zPjzgcDzKdo8iaP+otNTuj4/PZH6XehkF5Pu4+nsaYPiDc+PkiRoqzRsxP5f7WdXDHu/H9Qhq2kGvk7N/ql98YuS0fn6pbLl3/TDg/iwLV8DL0aqiae3e+xxEOBLo9fivr7qpYbp3JeJHhmaZiXdmyO1gdfgZtb1tXjwtDjw6rzBDRIAAAAAYMKe/bt579jAeHQaae/90+YK7Jq3cK+0zN05WpXe3Q1Is8/c6oF+p6nKkhZXefD4tmA3JmgR3ztAkhnu2sE9DSl7J7e3UlUtfFzOU7sqXSZO+Iksc13Cxu5JrUK787S+Ie6GdfPMVBqLpBMHvitz9v5groJa1IZ653497OIucHKXuhglLAbrxVhX/WQ3Nmvh3tGv2YlemS2OF5lz+Xt3pUgZuHcaoHP2QUl/BGylibOSxnUUOiXrouevL2OozfWb2Sm2+HuYxLXlZ7KFK3UzdyPLkmUYBi/vyzvHa9vxPQyS1D/aSD0abpTpZDpaXpqKH0S0SWZRUN6Srg4iXSmcoQxoaMe0CzqT6Vc5QZTxj/VFq7e0F6ZhIq6hFXSe3UeBf1HaLAvolcf25wdBaUZa5FQVyabWez1wQ18xuyAUjjK1ca1YAFQ/CvRrX9GfpD32eh1FvdLnmkP+JVfxICAhjC5K0gn90kiLw6JzM5382aphGzWJEWWRpl/d2MkSgxRu0OZaQfVLjDK0WqW1Ij/P414rqEP8jZR/YMVB47ido4VKbAXMPsrUJCGXqnxNr9s01/Lo5lhOG7hBH2tBWSRh7bhXpkgXVErcUe+J0I+TqCqNXiejc2QEemjpfqJFvq9ldYvNC0Jlkb6ujwumHym9uFdqrfC82tJ5SN2EdldGmGoltVr0gBqWUey5mUMdjjJDZyNmnnj0nYiFX6b9Z0pbkKnpOfUIpP2n1hN0JXQHm/efNf1EEeeKTvpPJ2q8oYuYIUN9mvq4KdgZaSNqtNrzBrVmXtt5zvpP5+3PCPpKIXah00WkqIT9QsY/XwuiIEhKg4XLJTXfVoIopee5blqb0NDqvTq4ekB9bQejY86cvTH4rnJNrlQrj9gvbVzRsGh+HvHQ67L/9KK8yxTTyBQ/phqEORn/iktgBEEQs7Px4o70nqVwokwjbwVJFrEbiZWS1BszzMMMzhUKrdCl4ziku5r060kXV9dXMjDSV9jrVD+T6ucntFG0FtUvoI/lcB3abyqt4V1c3edHjah+fjwwSyQW04/RfrnUnZGa5DI9e2pExPWLwivJM6XtL4/ZHTk9qxhdpGs1fcsL6JWEfuQqzsNnHXz92KRHZJ1k6964flVSKg2N0qj4DYtbRud/s/aXhTGd30Wk/8yYh3tiJgF5w008pYsDbndS/RraC2bWddKP/6yo7ZrR4TOlEbprjejnNoqfELGutMGb/I58t6GBfhs1qthspFdG/TR2lebeDOYPg8OLNU3qnM8fQjWudTcP3UCpEyNxrzEb8MLUIK1lMHQvUBMtqAqicaclmnFVrq4WGy3R76YGfFbuGT0NhG8YpORzph99wgsNZRY3gREacXULLfeWaW5MekbS62qB0rlhzga8kk/vzFjXLTdOnOBmauR28iqi/TVprnWihZ0RJfk2AO0fj5Q7ENmpKdY5bb9vFM9n4eKGvk2VK33dNG819YuuB+quqV+Uirpkpm1Pw3refP+mG+RvEeBRuTB/Ta+nFqLIQBlq1gtWl6zMLtTNkyQt/P5SpPQ6Oo1a53sshitPcElNpfF9MpcflMEv6clq2t2a5N1rea3IVQbI9y6wpbAopuso7+tma1IDJZ89/AJ6/RZEhq9HNASP8c5BWZLcz+RJa/Db0ZJJNu0FD57/8Ku5ObERnnm0IPh84En2xcIexmsfP1L5V19XQbUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA3p3/B/2pX5MR1IJXAAAAAElFTkSuQmCC" alt="Iceberg Digital" style="height:54px;width:auto;display:block;">
+  </div>
+  <div class="header-spacer"></div>
+  <div class="header-badge">
+    <i class="ti ti-shield-lock"></i>
+    GDPR Compliant
+  </div>
+</header>
+
+<div class="content">
+
+  <div class="page-intro">
+    <h1>Employee Pre-Registration Form</h1>
+    <p>Please fill in all fields accurately and completely. Fields marked with (*) are required. All data is processed securely in accordance with GDPR.</p>
+  </div>
+
+  <div class="progress-bar" id="progress-bar">
+    <div class="progress-step active" id="pb1">Personal Information</div>
+    <div class="progress-step" id="pb2">Contact & Address</div>
+    <div class="progress-step" id="pb3">Documents</div>
+  </div>
+
+  <div class="form-body" id="form-body">
+
+    <!-- Section 1: Personal Information -->
+    <div class="section">
+      <div class="section-head">
+        <div class="section-icon"><i class="ti ti-user"></i></div>
+        <div>
+          <div class="section-title">Personal Information</div>
+          <div class="section-desc">Please enter your details exactly as they appear on your official ID</div>
+        </div>
+      </div>
+
+      <div class="row two">
+        <div class="field" id="f-fname">
+          <label>First Name <span class="req">*</span></label>
+          <input type="text" id="fname" placeholder="First name" oninput="updateProgress()">
+        </div>
+        <div class="field" id="f-lname">
+          <label>Last Name <span class="req">*</span></label>
+          <input type="text" id="lname" placeholder="Last name" oninput="updateProgress()">
+        </div>
+      </div>
+
+      <div class="row two">
+        <div class="field" id="f-tcno">
+          <label>National ID Number <span class="req">*</span></label>
+          <input type="text" id="tcno" placeholder="00000000000" maxlength="11" oninput="onlyDigits(this,11); updateProgress()">
+          <span class="hint">Digits only, 11 characters</span>
+        </div>
+        <div class="field" id="f-bdate">
+          <label>Date of Birth <span class="req">*</span></label>
+          <input type="text" id="bdate" placeholder="DD.MM.YYYY" maxlength="10" oninput="fmtDate(this); updateProgress()">
+        </div>
+      </div>
+
+      <div class="row two">
+        <div class="field">
+          <label>Position / Role</label>
+          <input type="text" id="position" placeholder="e.g. Estate Agent">
+        </div>
+        <div class="field">
+          <label>Start Date</label>
+          <input type="text" id="startdate" placeholder="DD.MM.YYYY" maxlength="10" oninput="fmtDate(this)">
+        </div>
+      </div>
+
+      <div class="row one">
+        <div class="field" id="f-updatePin">
+          <label>Create Password <span class="req">*</span></label>
+          <div class="password-wrap">
+            <input type="password" id="updatePin" placeholder="At least 6 characters" maxlength="16" autocomplete="new-password" oninput="updateProgress()">
+            <i class="ti ti-lock field-icon"></i>
+            <button class="password-toggle" type="button" onclick="toggleRegPasswordVisibility()" aria-label="Show password">
+              <i class="ti ti-eye" id="regPasswordToggleIcon"></i>
+            </button>
+          </div>
+          <span class="hint">Choose a private password with at least 6 characters. Letters and numbers are allowed.</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Section 2: Contact & Address -->
+    <div class="section">
+      <div class="section-head">
+        <div class="section-icon"><i class="ti ti-map-pin"></i></div>
+        <div>
+          <div class="section-title">Contact & Address Information</div>
+          <div class="section-desc">Enter your current contact details and residential address</div>
+        </div>
+      </div>
+
+      <div class="row two">
+        <div class="field" id="f-phone">
+          <label>Phone Number <span class="req">*</span></label>
+          <input type="tel" id="phone" placeholder="+90 5__ ___ __ __" oninput="updateProgress()">
+        </div>
+        <div class="field" id="f-email">
+          <label>Email Address <span class="req">*</span></label>
+          <input type="email" id="email" placeholder="name@email.com" oninput="updateProgress()">
+        </div>
+      </div>
+
+      <div class="row one">
+        <div class="field" id="f-address">
+          <label>Full Address <span class="req">*</span></label>
+          <textarea id="address" placeholder="Street, building number, apartment number..." rows="3" oninput="updateProgress()"></textarea>
+        </div>
+      </div>
+
+      <div class="row three">
+        <div class="field" id="f-district">
+          <label>District <span class="req">*</span></label>
+          <input type="text" id="district" placeholder="District" oninput="updateProgress()">
+        </div>
+        <div class="field" id="f-city">
+          <label>City <span class="req">*</span></label>
+          <input type="text" id="city" placeholder="City" oninput="updateProgress()">
+        </div>
+        <div class="field">
+          <label>Postcode</label>
+          <input type="text" id="postalcode" placeholder="34XXX" maxlength="5" oninput="onlyDigits(this,5)">
+        </div>
+      </div>
+
+      <div class="row three">
+        <div class="field">
+          <label>Alternative Contact Name</label>
+          <input type="text" id="altContactName" placeholder="Someone we can reach if needed">
+        </div>
+        <div class="field">
+          <label>Relationship</label>
+          <input type="text" id="altContactRelation" placeholder="e.g. Parent, partner, friend">
+        </div>
+        <div class="field">
+          <label>Alternative Contact Number</label>
+          <input type="tel" id="altContactPhone" placeholder="+90 5__ ___ __ __">
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 3: Inventory -->
+    <div class="section">
+      <div class="section-head">
+        <div class="section-icon"><i class="ti ti-devices"></i></div>
+        <div>
+          <div class="section-title">Company Inventory</div>
+          <div class="section-desc">Add Iceberg-owned equipment and note whether the employee will use a personal device for work</div>
+        </div>
+      </div>
+
+      <div class="row one">
+        <div class="inventory-box">
+          <div class="inventory-head">
+            <div>
+              <strong>Iceberg-owned equipment</strong>
+              <span>If the device is not listed, choose Other and write the details.</span>
+            </div>
+            <button class="btn-small" type="button" onclick="addInventoryItem()">+ Add item</button>
+          </div>
+          <div class="inventory-list" id="inventoryList">
+            <div class="inventory-item">
+              <div class="field">
+                <label>Device Type</label>
+                <select class="inventory-type">
+                  <option value="">Select device type</option>
+                  <option value="MacBook">MacBook</option>
+                  <option value="Windows laptop">Windows laptop</option>
+                  <option value="Desktop computer">Desktop computer</option>
+                  <option value="Monitor">Monitor</option>
+                  <option value="Keyboard / mouse">Keyboard / mouse</option>
+                  <option value="Headset">Headset</option>
+                  <option value="USB flash drive">USB flash drive</option>
+                  <option value="External hard drive / SSD">External hard drive / SSD</option>
+                  <option value="Laptop charger">Laptop charger</option>
+                  <option value="USB-C adapter / hub">USB-C adapter / hub</option>
+                  <option value="HDMI / display adapter">HDMI / display adapter</option>
+                  <option value="Webcam">Webcam</option>
+                  <option value="Microphone">Microphone</option>
+                  <option value="Tablet">Tablet</option>
+                  <option value="Mobile phone">Mobile phone</option>
+                  <option value="SIM card">SIM card</option>
+                  <option value="Access card">Access card</option>
+                  <option value="YubiKey">YubiKey</option>
+                  <option value="Security key">Security key</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Model / Inventory Details</label>
+                <input class="inventory-model" type="text" placeholder="e.g. MacBook Air M2, monitor, access card">
+              </div>
+              <button class="btn-remove-device" type="button" onclick="removeInventoryItem(this)" aria-label="Remove inventory item">
+                <i class="ti ti-trash"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row two">
+        <div class="field">
+          <label>Personal Device for Work</label>
+          <select id="personalDeviceStatus">
+            <option value="">Select status</option>
+            <option value="Yes">Yes</option>
+            <option value="No">No</option>
+          </select>
+          <span class="hint">If the employee uses their own computer or device for work, select Yes.</span>
+        </div>
+        <div class="field">
+          <label>Personal Device Details <span style="font-size:11px;color:#888;">(if yes)</span></label>
+          <input type="text" id="personalDeviceDetails" placeholder="e.g. Personal MacBook Pro M1, Windows laptop">
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 4: People Ops Follow-up -->
+    <div class="section">
+      <div class="section-head">
+        <div class="section-icon"><i class="ti ti-heart-handshake"></i></div>
+        <div>
+          <div class="section-title">People Ops Follow-up</div>
+          <div class="section-desc">A few internal tracking details for onboarding support</div>
+        </div>
+      </div>
+
+      <div class="row two">
+        <div class="field">
+          <label>Health Insurance Status</label>
+          <select id="healthInsuranceStatus" onchange="toggleInsuranceDate()">
+            <option value="">Select status</option>
+            <option value="Yes">Yes</option>
+            <option value="No">No</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Insurance Start Date <span style="font-size:11px;color:#888;">(if yes)</span></label>
+          <input type="text" id="healthInsuranceDate" placeholder="DD.MM.YYYY" maxlength="10" oninput="fmtDate(this)" disabled>
+        </div>
+      </div>
+
+      <div class="row one">
+        <div class="field">
+          <label>Iceberg T-shirt Status <span style="font-size:11px;color:#888;">(optional)</span></label>
+          <select id="tshirtStatus">
+            <option value="">Select status</option>
+            <option value="Has">Has</option>
+            <option value="Does not have">Does not have</option>
+            <option value="Needs one">Needs one</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 5: Document Upload -->
+    <div class="section">
+      <div class="section-head">
+        <div class="section-icon"><i class="ti ti-file-certificate"></i></div>
+        <div>
+          <div class="section-title">Document Upload</div>
+          <div class="section-desc">Upload your criminal record and ID documents (PDF, JPG, PNG — max. 10 MB)</div>
+        </div>
+      </div>
+
+      <div class="row two">
+        <div>
+          <span class="upload-label-text">National ID Card — Front <span class="req">*</span></span>
+          <div class="upload-zone" id="uz2">
+            <input type="file" id="idFrontFile" accept=".pdf,.jpg,.jpeg,.png" onchange="fileChosen(this,'uz2','ul2','uf2')">
+            <div class="uicon"><i class="ti ti-id"></i></div>
+            <div class="ulabel" id="ul2">Select or drag a file here</div>
+            <div class="uformats">PDF, JPG, PNG · max. 10 MB</div>
+            <div class="ufile" id="uf2"></div>
+          </div>
+        </div>
+        <div>
+          <span class="upload-label-text">National ID Card — Back <span class="req">*</span></span>
+          <div class="upload-zone" id="uz3">
+            <input type="file" id="idBackFile" accept=".pdf,.jpg,.jpeg,.png" onchange="fileChosen(this,'uz3','ul3','uf3')">
+            <div class="uicon"><i class="ti ti-id-badge-2"></i></div>
+            <div class="ulabel" id="ul3">Select or drag a file here</div>
+            <div class="uformats">PDF, JPG, PNG · max. 10 MB</div>
+            <div class="ufile" id="uf3"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row two">
+        <div>
+          <span class="upload-label-text">Criminal Record Check <span class="req">*</span></span>
+          <div class="upload-zone" id="uz1">
+            <input type="file" id="criminalRecordFile" accept=".pdf,.jpg,.jpeg,.png" onchange="fileChosen(this,'uz1','ul1','uf1')">
+            <div class="uicon"><i class="ti ti-file-description"></i></div>
+            <div class="ulabel" id="ul1">Select or drag a file here</div>
+            <div class="uformats">PDF, JPG, PNG · max. 10 MB</div>
+            <div class="ufile" id="uf1"></div>
+          </div>
+        </div>
+        <div>
+          <span class="upload-label-text">Proof of Address <span style="font-size:11px;color:#888;">(optional)</span></span>
+          <div class="upload-zone" id="uz4">
+            <input type="file" id="proofAddressFile" accept=".pdf,.jpg,.jpeg,.png" onchange="fileChosen(this,'uz4','ul4','uf4')">
+            <div class="uicon"><i class="ti ti-home"></i></div>
+            <div class="ulabel" id="ul4">Select or drag a file here</div>
+            <div class="uformats">PDF, JPG, PNG · max. 10 MB</div>
+            <div class="ufile" id="uf4"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Privacy Notice -->
+    <div class="privacy-box">
+      <i class="ti ti-lock"></i>
+      <div class="privacy-text">
+        <strong>Data Protection Notice:</strong> Your National ID number, address, and criminal record information submitted via this form will be processed solely by Iceberg Digital for the purpose of conducting the recruitment process, and will not be shared with any third parties. Your data is protected in accordance with the UK GDPR and the Data Protection Act 2018.
+      </div>
+    </div>
+
+    <div class="consent-row">
+      <input type="checkbox" id="consent1">
+      <label for="consent1">
+        I have read the <strong>Privacy Notice</strong> and give my explicit consent for my personal data to be processed for the purposes stated above. <span class="req">*</span>
+      </label>
+    </div>
+
+    <div class="consent-row">
+      <input type="checkbox" id="consent2">
+      <label for="consent2">
+        I confirm that the criminal record document I have uploaded is current and accurate. <span class="req">*</span>
+      </label>
+    </div>
+
+    <div class="error-msg" id="error-msg">
+      <i class="ti ti-alert-circle"></i>
+      Please complete all required fields, upload the necessary documents, and tick the consent boxes.
+    </div>
+
+    <button class="btn-submit" id="submitButton" onclick="submitForm()">
+      <i class="ti ti-send"></i>
+      Submit Form
+    </button>
+
+  </div>
+
+  <!-- Success screen -->
+  <div class="success-screen" id="success-screen">
+    <div class="success-icon"><i class="ti ti-circle-check"></i></div>
+    <div class="success-title">Application received successfully</div>
+    <div class="success-divider"></div>
+    <div class="success-sub">Your information has been securely submitted. Our HR team will be in touch with you shortly.</div>
+    <div class="employee-id-card">
+      <div class="employee-id-label">Your Employee ID / Update Code</div>
+      <div class="employee-id-code" id="employee-id-code"></div>
+      <div class="employee-id-note">This simple ID is used with your work email and Password when submitting future People Ops updates.</div>
+    </div>
+    <div class="employee-id-card">
+      <div class="employee-id-label">Your Password</div>
+      <div class="employee-id-code" id="private-pin-code"></div>
+      <div class="employee-id-note">You created this password yourself. Keep it private and use it with your Employee ID when sending future updates.</div>
+    </div>
+    <div class="success-ref" id="ref-no" style="margin-top:18px;"></div>
+  </div>
+
+</div>
+
+<script>
+  const EMPLOYEE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyMfgWNauJ905ga4Aeoh5Seh2sgz77i7OuBR6ECMlnJCyoezwQEEpgSkhM04ShJETNZ/exec";
+
+  function toggleRegPasswordVisibility() {
+    const input = document.getElementById("updatePin");
+    const icon = document.getElementById("regPasswordToggleIcon");
+    const isHidden = input.type === "password";
+    input.type = isHidden ? "text" : "password";
+    icon.classList.toggle("ti-eye", !isHidden);
+    icon.classList.toggle("ti-eye-off", isHidden);
+  }
+
+  function onlyDigits(el, max) {
+    el.value = el.value.replace(/\D/g,'').slice(0, max);
+  }
+  function fmtDate(el) {
+    let v = el.value.replace(/\D/g,'');
+    if (v.length > 2) v = v.slice(0,2) + '.' + v.slice(2);
+    if (v.length > 5) v = v.slice(0,5) + '.' + v.slice(5,9);
+    el.value = v;
+  }
+  function fileChosen(input, zoneId, labelId, fileId) {
+    const zone = document.getElementById(zoneId);
+    const label = document.getElementById(labelId);
+    const fileEl = document.getElementById(fileId);
+    if (input.files && input.files[0]) {
+      const f = input.files[0];
+      if (f.size > 10 * 1024 * 1024) {
+        alert('File size exceeds the 10 MB limit. Please choose a smaller file.');
+        input.value = '';
+        return;
+      }
+      zone.classList.add('ok');
+      zone.classList.remove('error');
+      label.textContent = 'File uploaded ✓';
+      fileEl.textContent = f.name.length > 36 ? f.name.slice(0,33) + '...' : f.name;
+      updateProgress();
+    }
+  }
+
+  function updateProgress() {
+    const pb1 = document.getElementById('pb1');
+    const pb2 = document.getElementById('pb2');
+    const pb3 = document.getElementById('pb3');
+
+    const s1 = val('fname') && val('lname') && document.getElementById('tcno').value.length === 11 && document.getElementById('bdate').value.length === 10 && document.getElementById('updatePin').value.trim().length >= 6;
+    const s2 = val('phone') && val('email') && val('address') && val('district') && val('city');
+    const s3 = document.getElementById('uz1').classList.contains('ok') &&
+                document.getElementById('uz2').classList.contains('ok') &&
+                document.getElementById('uz3').classList.contains('ok');
+
+    setStep(pb1, s1);
+    setStep(pb2, s2);
+    setStep(pb3, s3);
+  }
+
+  function val(id) {
+    return document.getElementById(id).value.trim().length > 0;
+  }
+  function setStep(el, done) {
+    if (done) { el.classList.add('done'); el.classList.remove('active'); }
+    else { el.classList.remove('done'); }
+  }
+
+  function fieldValue(id) {
+    return document.getElementById(id).value.trim();
+  }
+
+  function initialFrom(value) {
+    const clean = String(value || '')
+      .trim()
+      .replace(/[çÇ]/g, 'C')
+      .replace(/[ğĞ]/g, 'G')
+      .replace(/[ıİiI]/g, 'I')
+      .replace(/[öÖ]/g, 'O')
+      .replace(/[şŞ]/g, 'S')
+      .replace(/[üÜ]/g, 'U')
+      .replace(/[^A-Za-z]/g, '');
+    return clean.charAt(0).toUpperCase();
+  }
+
+  function generateEmployeeId(firstName, lastName) {
+    const initials = (initialFrom(firstName) + initialFrom(lastName)) || 'XX';
+    return `ICEBERG-${initials}`;
+  }
+
+  function toggleInsuranceDate() {
+    const status = document.getElementById('healthInsuranceStatus');
+    const date = document.getElementById('healthInsuranceDate');
+    const enabled = status.value === 'Yes';
+    date.disabled = !enabled;
+    if (!enabled) date.value = '';
+  }
+
+  function addInventoryItem() {
+    const list = document.getElementById('inventoryList');
+    const item = document.createElement('div');
+    item.className = 'inventory-item';
+    item.innerHTML = `
+      <div class="field">
+        <label>Device Type</label>
+        <select class="inventory-type">
+          <option value="">Select device type</option>
+          <option value="MacBook">MacBook</option>
+          <option value="Windows laptop">Windows laptop</option>
+          <option value="Desktop computer">Desktop computer</option>
+          <option value="Monitor">Monitor</option>
+          <option value="Keyboard / mouse">Keyboard / mouse</option>
+          <option value="Headset">Headset</option>
+          <option value="USB flash drive">USB flash drive</option>
+          <option value="External hard drive / SSD">External hard drive / SSD</option>
+          <option value="Laptop charger">Laptop charger</option>
+          <option value="USB-C adapter / hub">USB-C adapter / hub</option>
+          <option value="HDMI / display adapter">HDMI / display adapter</option>
+          <option value="Webcam">Webcam</option>
+          <option value="Microphone">Microphone</option>
+          <option value="Tablet">Tablet</option>
+          <option value="Mobile phone">Mobile phone</option>
+          <option value="SIM card">SIM card</option>
+          <option value="Access card">Access card</option>
+          <option value="YubiKey">YubiKey</option>
+          <option value="Security key">Security key</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Model / Inventory Details</label>
+        <input class="inventory-model" type="text" placeholder="e.g. MacBook Air M2, monitor, access card">
+      </div>
+      <button class="btn-remove-device" type="button" onclick="removeInventoryItem(this)" aria-label="Remove inventory item">
+        <i class="ti ti-trash"></i>
+      </button>
+    `;
+    list.appendChild(item);
+  }
+
+  function removeInventoryItem(button) {
+    const list = document.getElementById('inventoryList');
+    const item = button.closest('.inventory-item');
+    if (!item) return;
+    if (list.children.length === 1) {
+      item.querySelector('.inventory-type').value = '';
+      item.querySelector('.inventory-model').value = '';
+      return;
+    }
+    item.remove();
+  }
+
+  function collectInventory() {
+    return Array.from(document.querySelectorAll('.inventory-item'))
+      .map(item => ({
+        deviceType: item.querySelector('.inventory-type')?.value || '',
+        computerModel: item.querySelector('.inventory-model')?.value.trim() || ''
+      }))
+      .filter(item => item.deviceType || item.computerModel);
+  }
+
+  function inventorySummary(items) {
+    if (!items.length) return '';
+    return items.map((item, index) => {
+      const type = item.deviceType || 'Device';
+      const model = item.computerModel ? ` - ${item.computerModel}` : '';
+      return `${index + 1}. ${type}${model}`;
+    }).join('\n');
+  }
+
+  function showError(message) {
+    const errBox = document.getElementById('error-msg');
+    errBox.innerHTML = `<i class="ti ti-alert-circle"></i> ${message}`;
+    errBox.classList.add('show');
+    errBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function readFileAsBase64(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result).split(',')[1]);
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function getFilePayload(inputId, key, label) {
+    const input = document.getElementById(inputId);
+    if (!input.files || !input.files[0]) return null;
+    const file = input.files[0];
+    return {
+      key,
+      label,
+      name: file.name,
+      type: file.type || 'application/octet-stream',
+      data: await readFileAsBase64(file)
+    };
+  }
+
+  async function submitForm() {
+    let valid = true;
+    const required = ['fname','lname','tcno','bdate','updatePin','phone','email','address','district','city'];
+    required.forEach(id => {
+      const el = document.getElementById(id);
+      const wrap = document.getElementById('f-' + id);
+      if (!el.value.trim()) {
+        if (wrap) wrap.classList.add('error');
+        valid = false;
+      } else {
+        if (wrap) wrap.classList.remove('error');
+      }
+    });
+
+    ['uz1','uz2','uz3'].forEach(id => {
+      const el = document.getElementById(id);
+      if (!el.classList.contains('ok')) {
+        el.classList.add('error');
+        valid = false;
+      } else {
+        el.classList.remove('error');
+      }
+    });
+
+    if (!document.getElementById('consent1').checked || !document.getElementById('consent2').checked) {
+      valid = false;
+    }
+
+    if (document.getElementById('updatePin').value.trim().length < 6) {
+      document.getElementById('f-updatePin').classList.add('error');
+      valid = false;
+    } else {
+      document.getElementById('f-updatePin').classList.remove('error');
+    }
+
+    if (!valid) {
+      showError('Please complete all required fields, create a password with at least 6 characters, upload the necessary documents, and tick the consent boxes.');
+      return;
+    }
+    const errBox = document.getElementById('error-msg');
+    errBox.classList.remove('show');
+
+    if (!EMPLOYEE_SCRIPT_URL) {
+      showError('This form is not connected yet. Please add the Google Apps Script URL before sending.');
+      return;
+    }
+
+    const submitButton = document.getElementById('submitButton');
+    const employeeId = generateEmployeeId(fieldValue('fname'), fieldValue('lname'));
+    submitButton.disabled = true;
+    submitButton.innerHTML = '<i class="ti ti-loader-2"></i> Preparing documents...';
+
+    try {
+      const documents = [];
+      documents.push(await getFilePayload('criminalRecordFile', 'criminalRecord', 'Criminal Record Check'));
+      documents.push(await getFilePayload('idFrontFile', 'idFront', 'National ID Card - Front'));
+      documents.push(await getFilePayload('idBackFile', 'idBack', 'National ID Card - Back'));
+      const proofAddress = await getFilePayload('proofAddressFile', 'proofAddress', 'Proof of Address');
+      if (proofAddress) documents.push(proofAddress);
+      const companyInventory = collectInventory();
+
+      const payload = {
+        companyInventory,
+        submissionDate: new Date().toISOString(),
+        referenceNumber: employeeId,
+        employeeId,
+        privateUpdatePin: fieldValue('updatePin'),
+        firstName: fieldValue('fname'),
+        lastName: fieldValue('lname'),
+        nationalIdNumber: fieldValue('tcno'),
+        dateOfBirth: fieldValue('bdate'),
+        position: fieldValue('position'),
+        startDate: fieldValue('startdate'),
+        deviceType: companyInventory[0]?.deviceType || '',
+        computerModel: companyInventory[0]?.computerModel || '',
+        companyInventorySummary: inventorySummary(companyInventory),
+        personalDeviceStatus: fieldValue('personalDeviceStatus'),
+        personalDeviceDetails: fieldValue('personalDeviceDetails'),
+        healthInsuranceStatus: fieldValue('healthInsuranceStatus'),
+        healthInsuranceDate: fieldValue('healthInsuranceDate'),
+        tshirtStatus: fieldValue('tshirtStatus'),
+        tshirtSize: '',
+        phone: fieldValue('phone'),
+        email: fieldValue('email'),
+        address: fieldValue('address'),
+        district: fieldValue('district'),
+        city: fieldValue('city'),
+        postcode: fieldValue('postalcode'),
+        alternativeContactName: fieldValue('altContactName'),
+        alternativeContactRelation: fieldValue('altContactRelation'),
+        alternativeContactPhone: fieldValue('altContactPhone'),
+        documents,
+        consentPrivacy: document.getElementById('consent1').checked ? 'Yes' : 'No',
+        consentCriminalRecord: document.getElementById('consent2').checked ? 'Yes' : 'No'
+      };
+
+      submitButton.innerHTML = '<i class="ti ti-loader-2"></i> Submitting...';
+      await fetch(EMPLOYEE_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+
+      document.getElementById('employee-id-code').textContent = employeeId;
+      document.getElementById('private-pin-code').textContent = fieldValue('updatePin');
+      document.getElementById('ref-no').textContent = 'Application Reference: ' + employeeId;
+      document.getElementById('form-body').classList.add('hide');
+      document.getElementById('success-screen').classList.add('show');
+      document.getElementById('progress-bar').style.display = 'none';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch (error) {
+      showError('We could not submit the form yet. Please try again.');
+      submitButton.disabled = false;
+      submitButton.innerHTML = '<i class="ti ti-send"></i> Submit Form';
+    }
+  }
+</script>
+</body>
+</html>
